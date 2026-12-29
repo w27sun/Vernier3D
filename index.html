@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vernier3D — Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology</title>
+  <meta name="description" content="Vernier3D: Training-free agent-centric 3D metrology via floater-trimmed surface datums (ASDD), five analytical instruments (PVMI), and Parallax-Optimal Visual-Witness Verification for frozen 2D VLMs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Nav -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">V3D</span>
+        <span class="brand-text">Vernier3D</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#benchmarks">VSI-Bench &amp; Agents</a>
+        <a href="#real-3dgs">SplatSeg-360</a>
+        <a href="#subparts">Sub-Parts &amp; Audit</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow">
+        <span class="pill-dot"></span>
+        <span>Agent-Centric 3D Metrology &middot; Sight to Verify, Geometry to Measure</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="accent-grad">Vernier3D</span>: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology
+      </h1>
+      <p class="hero-authors">
+        <strong>Wentao Sun</strong><sup>1</sup> &nbsp;&middot;&nbsp;
+        <strong>Yiping Chen</strong><sup>2</sup> &nbsp;&middot;&nbsp;
+        <strong>Zhengsen Xu</strong><sup>3</sup> &nbsp;&middot;&nbsp;
+        <strong>John S. Zelek</strong><sup>1</sup> &nbsp;&middot;&nbsp;
+        <strong>Jonathan Li</strong><sup>1</sup>
+      </p>
+      <p class="hero-affils" style="font-size:0.86rem;color:#475569;margin-top:-0.4rem;margin-bottom:0.9rem;line-height:1.5;">
+        <sup>1</sup>Department of Systems Design Engineering, University of Waterloo, Waterloo, Ontario, Canada<br/>
+        <sup>2</sup>School of Geospatial Engineering and Science, Sun Yat-sen University, Zhuhai, Guangdong, China<br/>
+        <sup>3</sup>Department of Geomatics Engineering, University of Calgary, Calgary, Alberta, Canada<br/>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">wentao.sun@uwaterloo.ca &middot; chenyp79@mail.sysu.edu.cn &middot; zhengsen.xu@ucalgary.ca &middot; jzelek@uwaterloo.ca &middot; junli@uwaterloo.ca</span>
+      </p>
+      <p class="hero-subtitle">
+        Classical 3D segmentation optimizes human-facing overlap (mIoU), not agent consumption. <strong>Vernier3D</strong> is a training-free metrology layer combining floater-trimmed surface datums (<strong>ASDD</strong>), five uncertainty-calibrated instruments (<strong>PVMI</strong>), and <strong>Parallax-Optimal Visual-Witness Verification</strong> across RGB-D, SplatSeg-360 3DGS/2DGS, and KITTI-360 LiDAR &mdash; with <strong>zero VLM retraining</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="assets/Vernier3D_arXiv.pdf" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          arXiv Preprint + Appendix (PDF)
+        </a>
+        <a class="btn btn-dark" href="#benchmarks">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Interactive Results
+        </a>
+        <a class="btn btn-outline" href="#subparts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Sub-Parts &amp; 5-PVMI
+        </a>
+        <a class="btn btn-outline" href="#gallery">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Visual Witnesses
+        </a>
+        <a class="btn btn-outline" href="#bibtex">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <!-- Headline KPI Strip (100% synced with paper) -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-value">+12.0 pp</div>
+          <div class="kpi-label">5 Real 3DGS Segmentors vs. SOR</div>
+          <div class="kpi-sub">SplatSeg-360 (5/5 sweep) &middot; 15.9&times; faster &middot; ClickG 79.2%</div>
+        </div>
+        <div class="kpi-card kpi-emerald">
+          <div class="kpi-value">1.52 cm</div>
+          <div class="kpi-label">Real ScanNet Chair-Seat MAE</div>
+          <div class="kpi-sub">2.9&times; below RANSAC &middot; 91.7% all-5-PVMI VLMs</div>
+        </div>
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-value">90.1%</div>
+          <div class="kpi-label">Frozen VLMs on VSI-Bench (n=100)</div>
+          <div class="kpi-sub">Zero-GT 75.5% &middot; +12.5&ndash;56.1 pp vs. 3D agents</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-value">86.7%</div>
+          <div class="kpi-label">Real-Photo Visual-Witness BalAcc</div>
+          <div class="kpi-sub">vs. 42%&ndash;55% blind &middot; up to 40&times; lower slip error</div>
+        </div>
+      </div>
+
+      <!-- Full-Width Teaser -->
+      <figure class="teaser-frame">
+        <img
+          src="assets/fig1_teaser.png"
+          alt="Vernier3D Teaser comparing Human-Centric 3D tool failures against Vernier3D Trimmed Surface Datums and Parallax-Optimal Visual Witnesses"
+          class="zoomable"
+          data-caption="Vernier3D: Sight to Verify, Geometry to Measure. (a) Human-centric 3D boxes and raw masks induce the Box-and-Blob Tax, the 1%-Outlier Crash (-31.2 pp on VSI-Bench), and Blind-Trust Execution (42%-55% BalAcc). (b) ASDD extracts floater-resistant trimmed datums queried by five uncertainty-aware instruments (PVMI). (c) Calipers project onto side-on calibrated views across ScanNet and SplatSeg-360 Vehicles360 2DGS for visual verification."
+        />
+        <figcaption>
+          <strong>Figure 1. Vernier3D: Sight to Verify, Geometry to Measure.</strong>
+          Instead of eyeballing millimeters from 2D pixels or trusting raw boxes behind blind JSON APIs, Vernier3D turns hard metric estimation into analytical 3D measurement plus simple visual alignment checking on parallax-optimal views. <em>(Click any figure to zoom.)</em>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Overview & 3 Failure Modes -->
+  <section id="overview" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Problem Diagnosis</span>
+        <h2>Why Human-Centric 3D Segmentation Fails VLM Agents</h2>
+        <p class="section-lead">
+          Humans also observe only 2D projections, yet achieve centimeter accuracy using verifiable <em>instruments</em>. Wrapping classical 3D perception (which optimizes human-facing mIoU/mAP) in JSON APIs exposes three systematic agent failures:
+        </p>
+      </div>
+
+      <div class="cards-3">
+        <article class="diag-card border-red">
+          <div class="diag-tag tag-red">Failure Mode 01</div>
+          <h3>Box-and-Blob Abstraction Tax</h3>
+          <p>
+            Whole-object bounding boxes (AABBs/OBBs) fuse empty clearance space with solid surfaces and erase functional sub-parts (desk undersides, chair seats, inner-L corridors).
+          </p>
+          <div class="diag-stat">
+            Overestimates ScanNet chair seat height by <strong>37.8&ndash;60.9 cm</strong> (even after <code>SOR+Q-OBB</code>), misclassifies <strong>36.7%</strong> of corridors, and drops non-convex room-area MRA to <strong>20.68%</strong> (vs. <strong>78.86%</strong> with our 2D footprint).
+          </div>
+        </article>
+
+        <article class="diag-card border-amber">
+          <div class="diag-tag tag-amber">Failure Mode 02</div>
+          <h3>1%-Outlier Crash &amp; mIoU&ndash;Metrology Decoupling</h3>
+          <p>
+            High visual overlap masks sparse floaters and semi-transparent Gaussian halos that catastrophically corrupt programmatic distances and extents.
+          </p>
+          <div class="diag-stat">
+            Just <strong>1% floaters</strong> drops VSI-Bench OBB by <strong>&minus;31.16 pp</strong> (73.58% &rarr; 42.42%) and raw masks by <strong>&minus;21.13 pp</strong>. With zero noise, <strong>77.5%-mIoU Utonia</strong> trails PTv3, and <strong>68.4%-mIoU Click-Gaussian</strong> hits <strong>9.3%</strong> OBB.
+          </div>
+        </article>
+
+        <article class="diag-card border-indigo">
+          <div class="diag-tag tag-indigo">Failure Mode 03</div>
+          <h3>Blind-Trust Tool Execution</h3>
+          <p>
+            Returning raw JSON floats (<code>d=0.47 m</code>) or static text box lists without intervals, occlusion flags, or visual proof leaves agents blind to silent grounding slips.
+          </p>
+          <div class="diag-stat">
+            Across <strong>60 DesktopObjects360 real-photo audits</strong> (SplatSeg-360), blind JSON &amp; text-only logs stall at <strong>41.7%&ndash;55.0% BalAcc</strong> (<strong>33.8%</strong> slip error), and static text box lists degrade every VLM below pure RGB.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method: 3 Pillars + Interactive 5-Instrument Explorer -->
+  <section id="method" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Method</span>
+        <h2>Vernier3D: Three Coupled Agent-Centric Modules</h2>
+        <p class="section-lead">
+          A training-free, representation-agnostic metrology layer over indoor RGB-D, outdoor LiDAR, and 3DGS/2DGS reconstructions &mdash; working standalone on raw scenes or plug-and-play over any upstream 3D segmentor.
+        </p>
+      </div>
+
+      <!-- Full-Width Architecture Diagram -->
+      <figure class="teaser-frame" style="margin-bottom:24px;">
+        <img
+          src="assets/fig2_architecture.png"
+          alt="Vernier3D System Architecture"
+          class="zoomable"
+          data-caption="Vernier3D system architecture. Four stages transform oriented 3D inputs (ScanNet RGB-D, KITTI-360 LiDAR, or 2DGS/3DGS) into trimmed surface datums (ASDD), five uncertainty-aware instruments (PVMI), and dual parallax-optimal visual witnesses (v1*, v2*). Lightweight offline indexing (~1.8 s/room, 591x compression) feeds an online closed-loop frozen VLM."
+        />
+        <figcaption>
+          <strong>Figure 2. Vernier3D System Architecture.</strong> Offline vectorized ASDD indexing (~1.8 s/room, 591&times; compression) feeds an online multi-turn loop where any frozen 2D VLM invokes analytical PVMI tools, audits dual parallax-optimal witnesses, and triggers local splitting or re-anchoring.
+        </figcaption>
+      </figure>
+
+      <!-- 3 Pillars Grid -->
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">Module I</div>
+          <h3>ASDD: Trimmed Surface Datums</h3>
+          <ul>
+            <li><strong>Vectorized Hysteresis Coherence Gate:</strong> <em>O</em>(<em>N</em> log <em>N</em>) 26-connected voxel density &amp; normal-coherence filtering with hysteresis boundary recovery prunes floaters while preserving 90&deg; corners.</li>
+            <li><strong>Appearance&ndash;Normal&ndash;Planarity Growing:</strong> Signed normal compatibility separates desk tabletops, undersides, chair seats, and legs (591.4&times; compression on ScanNet).</li>
+            <li><strong>Connected Guard &amp; Tail-Adaptive SVD Trim:</strong> Drops detached outlier clumps and adapts Tukey vs. anisotropic MAD envelopes per axis, emitting &sigma;<sub>geo</sub> and <code>occluded_axes</code>.</li>
+          </ul>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">Module II</div>
+          <h3>PVMI: Five Virtual Metrology Instruments</h3>
+          <ul>
+            <li><strong>Core-Trimmed Operators:</strong> <code>surface_caliper</code> (disjoint <em>k</em>=3 median), <code>extent_gauge</code> (tail-adaptive quantiles), <code>clearance_sweeper</code> (3 cm tri-state grid), <code>cross_section_slicer</code>, and <code>datum_refiner</code>.</li>
+            <li><strong>Conformal Uncertainty Calibration:</strong> Propagates thickness, edge spacing, and scale proxies into calibrated 95% CIs via scene-split conformal scaling (94.3% ScanNet / 94.1% KITTI coverage).</li>
+            <li><strong>Tri-State Passability:</strong> Separates <code>FREE</code>, <code>OCCUPIED</code>, and unobserved <code>UNKNOWN</code> space for safety-critical corridor checks.</li>
+          </ul>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">Module III</div>
+          <h3>Parallax-Optimal Visual Witness</h3>
+          <ul>
+            <li><strong>Anti-Foreshortening Selection &Phi;(v):</strong> Ranks cameras by joint anchor visibility, side-on alignment, and readable span &mdash; cutting foreshortening |cos| to <strong>0.369</strong> in <strong>6.3 ms</strong>.</li>
+            <li><strong>Wide-Baseline Dual Pairing:</strong> Pairs primary side-on view <em>v</em><sub>1</sub>* with orthogonal view <em>v</em><sub>2</sub>* to eliminate monocular depth illusion.</li>
+            <li><strong>Zero-GT Turn-2 Repair:</strong> Frontier VLMs catch silent slips (85.0%&ndash;86.7% BalAcc) and re-anchor via numbered real-photo overviews (up to 40&times; lower error).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Instrument Inspector -->
+      <div class="instrument-box">
+        <div class="instrument-header">
+          <div>
+            <h3>Interactive PVMI Tool Inspector</h3>
+            <p>Click any of the five analytical 3D instruments to inspect its tool interface and calibrated output certificate.</p>
+          </div>
+          <div class="tab-bar" id="instrumentTabs" role="tablist"></div>
+        </div>
+        <div class="instrument-body" id="instrumentDetail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Benchmark Dashboard -->
+  <section id="benchmarks" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Quantitative Benchmarks</span>
+        <h2>VSI-Bench ScanNet, Autonomous Multi-Turn VLMs, 3D Agents &amp; Outdoor LiDAR</h2>
+        <p class="section-lead">
+          Evaluated across 88 official VSI-Bench ScanNet rooms (1,047 metric Qs), three unmodified RTX 4090 neural point-cloud backbones (PTv3, Sonata, Utonia), <strong>eight frozen VLMs</strong> (seven cloud + local RTX 4090 Qwen2.5-VL-7B), <strong>three head-to-head published 3D agents</strong> (Agent3D-Zero, official VADAR, NVIDIA SpaceTools), and 6 KITTI-360 outdoor LiDAR blocks.
+        </p>
+      </div>
+
+      <!-- Interactive VSI-Bench Floater Stress Chart -->
+      <div class="chart-panel">
+        <div class="chart-head">
+          <div>
+            <h3>1. Official VSI-Bench ScanNet (88/88 Scenes, 1,047 Qs): Floater Stress Explorer</h3>
+            <p>Toggle tasks to compare OBB-Centroid, OBB-Box, Raw-Mask, and <strong>Vernier3D</strong> across 0%&ndash;5% floaters (native room estimators).</p>
+          </div>
+          <div class="tab-bar" id="vsiTaskTabs"></div>
+        </div>
+        <div class="chart-split">
+          <div class="svg-wrap" id="vsiChartContainer"></div>
+          <div class="chart-aside" id="vsiChartStats"></div>
+        </div>
+      </div>
+
+      <!-- Autonomous VLMs & Published 3D Agents + Outdoor KITTI-360 Side-by-Side -->
+      <div class="charts-2col">
+        <div class="chart-panel">
+          <div class="chart-head-col">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h3>2. Autonomous VLMs &amp; Published 3D Agents (n=100, 4 Tasks)</h3>
+                <p id="vlmChartSubtitle">Autonomous OBB tools degrade 5/7 VLMs below Pure RGB, while Vernier3D lifts all 7 VLMs to <strong>78.6%&ndash;90.1%</strong> (open 8B Qwen3 <strong>83.3%</strong> beats Pure Gemini 3.8 <strong>49.7%</strong> at $0.04/100 Qs).</p>
+              </div>
+              <div class="tab-bar" id="vlmModeTabs"></div>
+            </div>
+          </div>
+          <div class="svg-wrap" id="vlmChartContainer"></div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-head-col">
+            <h3>3. Unmodified-GT KITTI-360 LiDAR (58 Pairs, 0%&ndash;5% Outliers)</h3>
+            <p>Against unmodified 0%-noise official LiDAR GT, Vernier3D cuts OBB gap MAE by <strong>7&ndash;9&times;</strong> (99.7&ndash;150.7 &rarr; <strong>14.2&ndash;17.3 cm</strong>), beats <code>SOR</code> at 0%&ndash;1%, and calibrates 95% CIs to <strong>94.1%</strong> (6-fold CV).</p>
+          </div>
+          <div class="svg-wrap" id="kittiChartContainer"></div>
+        </div>
+      </div>
+
+      <!-- Compact Summary Comparison Table (Exact Match to Paper Table 2) -->
+      <div class="table-card">
+        <div class="table-card-head">
+          <h3>Official VSI-Bench Geometric Comparison: Reference VLMs, Real Neural Backbones &amp; Equal-RoomFP Controls</h3>
+          <span class="badge-note">88/88 ScanNet rooms &middot; 1,047 matched metric Qs</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Regime</th>
+                <th>Method</th>
+                <th>Mask / mIoU</th>
+                <th>Obj3 (%)</th>
+                <th>Avg4 (%)</th>
+                <th>ObjSize</th>
+                <th>AbsDist</th>
+                <th>RelDist</th>
+                <th>RoomSz</th>
+                <th>AbsMAE (cm)</th>
+                <th>SzMAE (cm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Ref. RGB-Video</td><td>GPT-4o (VSI-Bench)</td><td>RGB Video</td><td>&mdash;</td><td>34.00*</td><td>43.80</td><td>5.30</td><td>&mdash;</td><td>38.20</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td>Ref. RGB-Video</td><td>VLM-3R-7B (2025)</td><td>RGB Video</td><td>61.33</td><td>62.78</td><td>69.20</td><td>49.40</td><td>65.40</td><td>67.10</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="row-sep"><td>Real Neural PC</td><td>Point Transformer V3 (OBB &rarr; <strong>+V3D</strong>)</td><td>76.6%</td><td>38.0 &rarr; <strong>39.3</strong></td><td>41.69 &rarr; <strong>46.97</strong></td><td>55.9 &rarr; 55.7</td><td>21.5 &rarr; <strong>26.9</strong></td><td>36.7 &rarr; 35.3</td><td>52.6 &rarr; <strong>70.0</strong></td><td>150.1 &rarr; 140.4</td><td>39.2 &rarr; 39.7</td></tr>
+              <tr><td>Real Neural PC</td><td>Sonata (OBB &rarr; <strong>+V3D</strong>)</td><td>72.3%</td><td>33.1 &rarr; <strong>36.0</strong></td><td>37.76 &rarr; <strong>44.08</strong></td><td>51.5 &rarr; <strong>51.7</strong></td><td>14.1 &rarr; <strong>21.2</strong></td><td>33.8 &rarr; <strong>35.0</strong></td><td>51.7 &rarr; <strong>68.4</strong></td><td>169.3 &rarr; 159.3</td><td>38.7 &rarr; 39.4</td></tr>
+              <tr><td>Real Neural PC</td><td>Utonia (OBB &rarr; <strong>+V3D</strong>)</td><td><strong>77.5%</strong></td><td>34.3 &rarr; <strong>35.5</strong></td><td>38.85 &rarr; <strong>43.87</strong></td><td>50.3 &rarr; 50.3</td><td>17.7 &rarr; <strong>24.0</strong></td><td>35.1 &rarr; 32.2</td><td>52.4 &rarr; <strong>69.0</strong></td><td>164.5 &rarr; 153.7</td><td>40.4 &rarr; 40.4</td></tr>
+              <tr class="row-sep"><td>Boundary Bleed</td><td>OBB-Box (+Same RoomFP)</td><td>80.5%</td><td>43.19</td><td>48.61</td><td>23.37</td><td>24.41</td><td>81.78</td><td>64.89</td><td>82.4</td><td>61.8</td></tr>
+              <tr><td>Boundary Bleed</td><td>Raw-Mask (+Same RoomFP)</td><td>80.5%</td><td>49.84</td><td>53.60</td><td>23.37</td><td>35.07</td><td>91.09</td><td>64.89</td><td>66.8</td><td>61.8</td></tr>
+              <tr><td>Boundary Bleed</td><td>ROR+LCC (11.1 ms/inst)</td><td>80.5%</td><td>70.69</td><td>69.24</td><td>62.75</td><td>62.12</td><td>87.21</td><td>64.89</td><td>34.9</td><td>21.8</td></tr>
+              <tr><td>Boundary Bleed</td><td>SOR+Q-OBB (49.2 ms/inst)</td><td>80.5%</td><td>77.35</td><td>74.23</td><td><strong>68.62</strong></td><td>69.62</td><td><strong>93.80</strong></td><td>64.89</td><td>27.6</td><td><strong>14.9</strong></td></tr>
+              <tr class="row-highlight"><td>Boundary Bleed</td><td><strong>Vernier3D (Ours, 9.6 ms, 5.1&times; faster)</strong></td><td>80.5%</td><td><strong>78.01</strong></td><td><strong>74.73</strong></td><td>66.49</td><td><strong>75.68</strong></td><td>91.86</td><td>64.89</td><td><strong>21.6</strong></td><td>19.7</td></tr>
+              <tr class="row-sep"><td>5% Floaters</td><td>OBB-Box / Raw-Mask (Equal RoomFP)</td><td>&mdash;</td><td>41.07 / 56.00</td><td>47.02 / 58.22</td><td>21.54</td><td>22.20 / 57.30</td><td>79.46 / 89.15</td><td>64.89</td><td>89.5 / 41.3</td><td>60.3</td></tr>
+              <tr class="row-highlight"><td>0% &rarr; 5% Floaters</td><td><strong>Vernier3D (Ours, Equal RoomFP)</strong></td><td>&mdash;</td><td><strong>91.32 / 91.59</strong></td><td><strong>84.71 / 84.91</strong></td><td>92.08 / 92.25</td><td>86.52 / 87.16</td><td><strong>95.35 / 95.35</strong></td><td>64.89</td><td>14.1 / <strong>13.4</strong></td><td><strong>6.9 / 6.9</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Published 3DGS Segmentation Baselines (SplatSeg-360, Zero Synthetic Noise) -->
+  <section id="real-3dgs" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Zero Synthetic Noise &middot; SplatSeg-360 Real 3DGS Masks</span>
+        <h2>mIoU&ndash;Metrology Decoupling Across 5 Published 3DGS Segmentors</h2>
+        <p class="section-lead">
+          Evaluated directly on the saved 3D instance predictions of <strong>FlashSplat</strong>, <strong>GaussianCut</strong>, <strong>Click-Gaussian</strong>, <strong>iSegMan</strong>, and <strong>LUDVIG</strong> across 11 real scenes from the <strong>SplatSeg-360</strong> benchmark (DesktopObjects360 &amp; Residence360; Residence360/Campus360 from UrbanScene3D, Vehicles360 from NeRDS 360). Vernier3D lifts every segmentor by <strong>+29.2 to +34.9 pp</strong> over Raw-Mask and sweeps <strong>5/5 models</strong> over <code>SOR+Q-OBB</code> by <strong>+12.0 pp</strong> mean at <strong>15.9&times; speed</strong> (18.6 vs. 297.0 ms/inst; <strong>+9.4 pp</strong> on completely unmodified raw GT).
+        </p>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-split">
+          <div class="svg-wrap" id="gs3dChartContainer"></div>
+          <div class="chart-aside" id="gs3dDetailCard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-Parts, Corridor Passability, All-5-PVMI Agents & Real-Photo Audit -->
+  <section id="subparts" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Beyond Whole-Object Boxes &middot; Independent Clean-Mesh GT</span>
+        <h2>Sub-Part Metrology, Corridor Passability, All-5-PVMI VLMs &amp; Real-Photo Audit</h2>
+        <p class="section-lead">
+          Where whole-object filters structurally break down: 100 real ScanNet chairs, 60 open-underneath desks, 60 balanced rigid-body corridors, end-to-end all-5-PVMI autonomous VLMs (<em>n</em>=60), and 60 SplatSeg-360 DesktopObjects360 real-photo visual-witness trials.
+        </p>
+      </div>
+
+      <div class="charts-2col">
+        <!-- Table 5: Sub-Parts, Corridors & All-5-PVMI VLMs -->
+        <div class="table-card" style="margin-top:0;">
+          <div class="table-card-head">
+            <h3>Sub-Part MAE, 60-Corridor Sweep &amp; All-5-PVMI VLMs (2% Fl.)</h3>
+            <span class="badge-note">Independent clean-mesh GT</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method / VLM Suite</th>
+                  <th>Seat MAE &darr;</th>
+                  <th>Desk MAE &darr;</th>
+                  <th>Fit65% &uarr;</th>
+                  <th>Corr. BalAcc &uarr;</th>
+                  <th>False-Pass &darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Whole-Object OBB</td><td>60.85 cm</td><td>62.73 cm</td><td>28.3%</td><td>63.3%</td><td>10.0%</td></tr>
+                <tr><td>SOR + Q-OBB (Whole-Box)</td><td>37.83 cm</td><td>52.06 cm</td><td>33.3%</td><td>63.3%</td><td>46.7%</td></tr>
+                <tr><td>RANSAC Multi-Plane (Masked)</td><td>4.44 cm</td><td><strong>2.89 cm</strong></td><td><strong>90.0%</strong></td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Vernier3D Standalone (Zero-Mask)</td><td>8.88 cm</td><td>5.03 cm</td><td>80.0%</td><td><strong>83.3%</strong></td><td>33.3%</td></tr>
+                <tr class="row-highlight"><td><strong>Vernier3D + <code>datum_refiner</code></strong></td><td><strong>1.52 cm</strong></td><td><strong>2.89 cm</strong></td><td>86.7%</td><td><strong>83.3%</strong></td><td>33.3%</td></tr>
+                <tr class="row-sep"><td colspan="6" style="font-weight:700;color:var(--ink-muted);background:#f8fafc;">End-to-End Autonomous VLMs Exposing All 5 PVMI Tools (n=60: 20 Seat / 20 Desk / 20 Corridor)</td></tr>
+                <tr><td>DeepSeek-Flash (Pure / SpaceTools)</td><td colspan="2">Overall: 63.0% / 60.7%</td><td colspan="3">Auto+SOR+Q-OBB: 64.7% [54.3, 74.3]</td></tr>
+                <tr class="row-highlight"><td><strong>DeepSeek-Flash (+Vernier3D 5-PVMI)</strong></td><td colspan="2"><strong>91.7%</strong> [84.3, 98.3]</td><td colspan="3"><strong style="color:var(--emerald);">+27.0 pp vs. SOR</strong> &middot; +31.0 pp vs. SpaceTools</td></tr>
+                <tr><td>Llama-4-Maverick (Pure / SpaceTools)</td><td colspan="2">Overall: 58.8% / 38.8%</td><td colspan="3">Auto+SOR+Q-OBB: 50.3% [38.4, 65.0]</td></tr>
+                <tr class="row-highlight"><td><strong>Llama-4-Maverick (+Vernier3D 5-PVMI)</strong></td><td colspan="2"><strong>91.7%</strong> [84.3, 98.3]</td><td colspan="3"><strong style="color:var(--emerald);">+41.3 pp vs. SOR</strong> &middot; +52.8 pp vs. SpaceTools</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 6: DesktopObjects360 Real-Photo Visual-Witness Audit -->
+        <div class="table-card" style="margin-top:0;">
+          <div class="table-card-head">
+            <h3>SplatSeg-360 DesktopObjects360 Real-Photo Audit (n=60)</h3>
+            <span class="badge-note">30 aligned + 30 silent slips &middot; raw err 33.8%</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Audit Condition</th>
+                  <th>Qwen3-235B BalAcc &uarr;</th>
+                  <th>Qwen3-235B RelErr &darr;</th>
+                  <th>DeepSeek BalAcc &uarr;</th>
+                  <th>DeepSeek RelErr &darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Always-Reject Baseline (50/50)</td><td>50.0%</td><td>&mdash;</td><td>50.0%</td><td>&mdash;</td></tr>
+                <tr><td>Blind-JSON / Text-Only</td><td>46.7% / 45.0%</td><td>33.8%</td><td>50.0% / 53.3%</td><td>33.8%</td></tr>
+                <tr><td>Random Real Photo</td><td>63.3%</td><td>7.55%</td><td>60.0%</td><td>3.02%</td></tr>
+                <tr><td>Visibility-Only (&gamma;=0) Photo</td><td>76.7%</td><td>11.7%</td><td>76.7%</td><td>1.39%</td></tr>
+                <tr class="row-highlight"><td><strong>Parallax Dual Photo [v<sub>1</sub>*, v<sub>2</sub>*]</strong></td><td><strong>86.7%</strong></td><td><strong>5.28%</strong></td><td><strong>85.0%*</strong></td><td><strong>0.88%*</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin:10px 16px 14px;">
+            *Stitched dual banner on DeepSeek-Flash reaches <strong>86.7% BalAcc / 0.83% RelErr</strong> (40&times; drop); native 2-image pairs lift Qwen3-235B +18.4 pp (68.3% &rarr; 86.7%, 10.0% false rej.). Parallax selection &Phi;(v) cuts foreshortening |cos| to <strong>0.369</strong> in <strong>6.3 ms</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Domain Visual Gallery & Silent-Error Audit -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Visual Witnesses &amp; Qualitative Audit</span>
+        <h2>Multi-Domain Real Visual Gallery</h2>
+        <p class="section-lead">
+          Inspect parallax-optimal visual witnesses across ScanNet RGB-D, SplatSeg-360 Vehicles360 2DGS street reconstructions (NeRDS 360), KITTI-360 outdoor LiDAR BEV, and DesktopObjects360 real-photo jaw audits. Click any image to zoom.
+        </p>
+      </div>
+
+      <div class="gallery-tabs" id="galleryTabs">
+        <button class="tab-btn active" data-filter="all">All Real Domains</button>
+        <button class="tab-btn" data-filter="overview">6-Panel Overview</button>
+        <button class="tab-btn" data-filter="audit">Real-Photo Audit</button>
+        <button class="tab-btn" data-filter="scannet">Indoor ScanNet</button>
+        <button class="tab-btn" data-filter="2dgs">Vehicles360 2DGS</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <figure class="gallery-item span-2" data-cat="overview">
+          <img src="assets/fig3_gallery.png" alt="6-Panel Cross-Domain Qualitative Visual Gallery" class="zoomable" data-caption="Cross-Domain Qualitative Visual Gallery: ScanNet RGB-D side-on witnesses + orthographic 2D metric blueprint (top row); SplatSeg-360 Vehicles360 2DGS street renders (NeRDS 360) after filtering 46.6%-53.3% floaters + KITTI-360 outdoor LiDAR BEV comparing red OBBs vs. green Vernier3D core gap 5.34 m (bottom row)." />
+          <figcaption><strong>Cross-Domain 6-Panel Gallery:</strong> ScanNet RGB-D + 2D Blueprint + SplatSeg-360 Vehicles360 2DGS + KITTI-360 LiDAR BEV.</figcaption>
+        </figure>
+
+        <figure class="gallery-item span-2" data-cat="audit">
+          <img src="assets/fig4_audit_gallery.png" alt="SplatSeg-360 DesktopObjects360 Real-Photo Visual-Witness Audit and Zero-GT Turn-2 Repair" class="zoomable" data-caption="SplatSeg-360 DesktopObjects360 Real-Photo Audit &amp; Zero-GT Turn-2 Repair: Calibrated COLMAP real camera photos with neutral Anchor A / B reticles. (a) Valid alignment (Blue Figurine &lt;-&gt; Stapler; Qwen3-235B: 10.0% false rej., 86.7% BalAcc). (b) Silent slip (Green Figurine &lt;-&gt; White Toy Car, Anchor B slipped onto White Toy Bus): Dual Real-Photo Witness flags the slip and Turn-2 re-anchoring cuts residual error from 33.8% to 0.88% (DeepSeek) / 5.28% (Qwen3-235B)." />
+          <figcaption><strong>DesktopObjects360 Real-Photo Audit:</strong> Neutral Anchor A/B reticles catch silent slips (85.0%&ndash;86.7% BalAcc) and Turn-2 repair cuts error up to 40&times; (33.8% &rarr; 0.88%).</figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="scannet">
+          <img src="assets/scannet_witness_1.png" alt="ScanNet scene0277_02 Chair-Bed Visual Witness" class="zoomable" data-caption="ScanNet scene0277_02: Side-on visual witness anchoring Chair-to-Bed surface gap (1.02 +/- 0.08 m)." />
+          <figcaption><strong>ScanNet <code>scene0277_02</code>:</strong> Chair&ndash;Bed side-on visual witness (1.02 &plusmn; 0.08 m).</figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="scannet">
+          <img src="assets/scannet_witness_2.png" alt="ScanNet scene0441_00 Cross-Room Visual Witness" class="zoomable" data-caption="ScanNet scene0441_00: Cross-room surface caliper (1.73 +/- 0.10 m vs. 1.7 m GT)." />
+          <figcaption><strong>ScanNet <code>scene0441_00</code>:</strong> Cross-room caliper witness (1.73 &plusmn; 0.10 m vs. 1.7 m GT).</figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="2dgs">
+          <img src="assets/2dgs_medium0.png" alt="SplatSeg-360 Vehicles360 2DGS SF_6thAndMission_medium0 witness" class="zoomable" data-caption="SplatSeg-360 Vehicles360 2DGS (NeRDS 360, medium0): 395,517 Gaussians -> 179 trimmed datums (53.3% natural diffuse/floating splats filtered in 2.1-2.6 s)." />
+          <figcaption><strong>Vehicles360 2DGS (<code>medium0</code>):</strong> Calibrated multi-view witness (53.3% natural floaters filtered).</figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="2dgs">
+          <img src="assets/2dgs_medium12.png" alt="SplatSeg-360 Vehicles360 2DGS SF_6thAndMission_medium12 witness" class="zoomable" data-caption="SplatSeg-360 Vehicles360 2DGS (NeRDS 360, medium12): 425,399 Gaussians -> 253 trimmed datums (46.6% natural floaters filtered)." />
+          <figcaption><strong>Vehicles360 2DGS (<code>medium12</code>):</strong> Calibrated multi-view witness (46.6% natural floaters filtered).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX Section -->
+  <section id="bibtex" class="section">
+    <div class="container">
+      <div class="bib-card">
+        <div class="bib-head">
+          <div>
+            <span class="section-kicker">Citation</span>
+            <h2>BibTeX</h2>
+          </div>
+          <button class="btn btn-primary" id="copyBibBtn" type="button">Copy BibTeX</button>
+        </div>
+        <pre id="bibtexCode"><code>@article{sun2026vernier3d,
+  title   = {Vernier3D: Beyond Human-Centric 3D Segmentation Toward Agent-Centric 3D Metrology},
+  author  = {Sun, Wentao and Chen, Yiping and Xu, Zhengsen and Zelek, John S. and Li, Jonathan},
+  journal = {arXiv preprint arXiv:2026.XXXXX},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Vernier3D</strong> &middot; Agent-Centric 3D Metrology Project Page</div>
+      <div>University of Waterloo &middot; Sun Yat-sen University &middot; University of Calgary</div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
